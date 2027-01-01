@@ -1,0 +1,94 @@
+types:
+  definitions:
+    default-package: com.tot.eventledger
+    objects:
+      EventId:
+        alias: uuid
+      StreamId:
+        alias: string
+      EventPayload:
+        alias: map<string, any>
+      AppendEventRequest:
+        fields:
+          payload: EventPayload
+      Event:
+        fields:
+          eventId: EventId
+          streamId: StreamId
+          position: safelong
+          payload: EventPayload
+          createdAt: datetime
+      StreamPosition:
+        fields:
+          streamId: StreamId
+          position: safelong
+      EventPage:
+        fields:
+          events: list<Event>
+          nextPageToken: optional<string>
+    errors:
+      EventNotFound:
+        namespace: EventLedger
+        code: NOT_FOUND
+        safe-args:
+          eventId: EventId
+      IdempotencyConflict:
+        namespace: EventLedger
+        code: CONFLICT
+        safe-args:
+          streamId: StreamId
+      InvalidPageToken:
+        namespace: EventLedger
+        code: INVALID_ARGUMENT
+
+services:
+  EventLedgerService:
+    name: Event Ledger Service
+    package: com.tot.eventledger
+    endpoints:
+      appendEvent:
+        http: POST /api/streams/{streamId}/events
+        docs: Appends an event and assigns the next position in the stream. The Idempotency-Key is scoped to the stream.
+        args:
+          streamId: StreamId
+          idempotencyKey:
+            type: string
+            param-type: header
+            param-id: Idempotency-Key
+          request:
+            type: AppendEventRequest
+            param-type: body
+        returns: Event
+        errors:
+          - IdempotencyConflict
+
+      getEvent:
+        http: GET /api/events/{eventId}
+        docs: Retrieves an event by its unique identifier.
+        args:
+          eventId: EventId
+        returns: Event
+        errors:
+          - EventNotFound
+
+      listEvents:
+        http: GET /api/streams/{streamId}/events
+        docs: Lists events in ascending position order. Use the returned nextPageToken to retrieve the next page.
+        args:
+          streamId: StreamId
+          pageSize:
+            type: integer
+            param-type: query
+          pageToken:
+            type: optional<string>
+            param-type: query
+        returns: EventPage
+        errors:
+          - InvalidPageToken
+
+      getStreamPosition:
+        http: GET /api/streams/{streamId}/position
+        docs: Returns the latest position in a stream, or zero when it has no events.
+        args:
+          streamId: StreamId
+        returns: StreamPosition
