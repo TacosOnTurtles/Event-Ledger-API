@@ -1,2 +1,2 @@
 # Event-Ledger-API
-A simple Event built using Conjure 
+A simple Event Ledger API built using Conjure 
