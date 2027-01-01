@@ -1,0 +1,431 @@
+{
+  "version" : 1,
+  "errors" : [ {
+    "errorName" : {
+      "name" : "EventNotFound",
+      "package" : "com.tot.eventledger"
+    },
+    "namespace" : "EventLedger",
+    "code" : "NOT_FOUND",
+    "safeArgs" : [ {
+      "fieldName" : "eventId",
+      "type" : {
+        "type" : "reference",
+        "reference" : {
+          "name" : "EventId",
+          "package" : "com.tot.eventledger"
+        }
+      }
+    } ],
+    "unsafeArgs" : [ ]
+  }, {
+    "errorName" : {
+      "name" : "IdempotencyConflict",
+      "package" : "com.tot.eventledger"
+    },
+    "namespace" : "EventLedger",
+    "code" : "CONFLICT",
+    "safeArgs" : [ {
+      "fieldName" : "streamId",
+      "type" : {
+        "type" : "reference",
+        "reference" : {
+          "name" : "StreamId",
+          "package" : "com.tot.eventledger"
+        }
+      }
+    } ],
+    "unsafeArgs" : [ ]
+  }, {
+    "errorName" : {
+      "name" : "InvalidPageToken",
+      "package" : "com.tot.eventledger"
+    },
+    "namespace" : "EventLedger",
+    "code" : "INVALID_ARGUMENT",
+    "safeArgs" : [ ],
+    "unsafeArgs" : [ ]
+  } ],
+  "types" : [ {
+    "type" : "object",
+    "object" : {
+      "typeName" : {
+        "name" : "AppendEventRequest",
+        "package" : "com.tot.eventledger"
+      },
+      "fields" : [ {
+        "fieldName" : "payload",
+        "type" : {
+          "type" : "reference",
+          "reference" : {
+            "name" : "EventPayload",
+            "package" : "com.tot.eventledger"
+          }
+        }
+      } ]
+    }
+  }, {
+    "type" : "object",
+    "object" : {
+      "typeName" : {
+        "name" : "Event",
+        "package" : "com.tot.eventledger"
+      },
+      "fields" : [ {
+        "fieldName" : "eventId",
+        "type" : {
+          "type" : "reference",
+          "reference" : {
+            "name" : "EventId",
+            "package" : "com.tot.eventledger"
+          }
+        }
+      }, {
+        "fieldName" : "streamId",
+        "type" : {
+          "type" : "reference",
+          "reference" : {
+            "name" : "StreamId",
+            "package" : "com.tot.eventledger"
+          }
+        }
+      }, {
+        "fieldName" : "position",
+        "type" : {
+          "type" : "primitive",
+          "primitive" : "SAFELONG"
+        }
+      }, {
+        "fieldName" : "payload",
+        "type" : {
+          "type" : "reference",
+          "reference" : {
+            "name" : "EventPayload",
+            "package" : "com.tot.eventledger"
+          }
+        }
+      }, {
+        "fieldName" : "createdAt",
+        "type" : {
+          "type" : "primitive",
+          "primitive" : "DATETIME"
+        }
+      } ]
+    }
+  }, {
+    "type" : "alias",
+    "alias" : {
+      "typeName" : {
+        "name" : "EventId",
+        "package" : "com.tot.eventledger"
+      },
+      "alias" : {
+        "type" : "primitive",
+        "primitive" : "UUID"
+      }
+    }
+  }, {
+    "type" : "object",
+    "object" : {
+      "typeName" : {
+        "name" : "EventPage",
+        "package" : "com.tot.eventledger"
+      },
+      "fields" : [ {
+        "fieldName" : "events",
+        "type" : {
+          "type" : "list",
+          "list" : {
+            "itemType" : {
+              "type" : "reference",
+              "reference" : {
+                "name" : "Event",
+                "package" : "com.tot.eventledger"
+              }
+            }
+          }
+        }
+      }, {
+        "fieldName" : "nextPageToken",
+        "type" : {
+          "type" : "optional",
+          "optional" : {
+            "itemType" : {
+              "type" : "primitive",
+              "primitive" : "STRING"
+            }
+          }
+        }
+      } ]
+    }
+  }, {
+    "type" : "alias",
+    "alias" : {
+      "typeName" : {
+        "name" : "EventPayload",
+        "package" : "com.tot.eventledger"
+      },
+      "alias" : {
+        "type" : "map",
+        "map" : {
+          "keyType" : {
+            "type" : "primitive",
+            "primitive" : "STRING"
+          },
+          "valueType" : {
+            "type" : "primitive",
+            "primitive" : "ANY"
+          }
+        }
+      }
+    }
+  }, {
+    "type" : "alias",
+    "alias" : {
+      "typeName" : {
+        "name" : "StreamId",
+        "package" : "com.tot.eventledger"
+      },
+      "alias" : {
+        "type" : "primitive",
+        "primitive" : "STRING"
+      }
+    }
+  }, {
+    "type" : "object",
+    "object" : {
+      "typeName" : {
+        "name" : "StreamPosition",
+        "package" : "com.tot.eventledger"
+      },
+      "fields" : [ {
+        "fieldName" : "streamId",
+        "type" : {
+          "type" : "reference",
+          "reference" : {
+            "name" : "StreamId",
+            "package" : "com.tot.eventledger"
+          }
+        }
+      }, {
+        "fieldName" : "position",
+        "type" : {
+          "type" : "primitive",
+          "primitive" : "SAFELONG"
+        }
+      } ]
+    }
+  } ],
+  "services" : [ {
+    "serviceName" : {
+      "name" : "EventLedgerService",
+      "package" : "com.tot.eventledger"
+    },
+    "endpoints" : [ {
+      "endpointName" : "appendEvent",
+      "httpMethod" : "POST",
+      "httpPath" : "/api/streams/{streamId}/events",
+      "args" : [ {
+        "argName" : "streamId",
+        "type" : {
+          "type" : "reference",
+          "reference" : {
+            "name" : "StreamId",
+            "package" : "com.tot.eventledger"
+          }
+        },
+        "paramType" : {
+          "type" : "path",
+          "path" : { }
+        },
+        "markers" : [ ],
+        "tags" : [ ]
+      }, {
+        "argName" : "idempotencyKey",
+        "type" : {
+          "type" : "primitive",
+          "primitive" : "STRING"
+        },
+        "paramType" : {
+          "type" : "header",
+          "header" : {
+            "paramId" : "Idempotency-Key"
+          }
+        },
+        "markers" : [ ],
+        "tags" : [ ]
+      }, {
+        "argName" : "request",
+        "type" : {
+          "type" : "reference",
+          "reference" : {
+            "name" : "AppendEventRequest",
+            "package" : "com.tot.eventledger"
+          }
+        },
+        "paramType" : {
+          "type" : "body",
+          "body" : { }
+        },
+        "markers" : [ ],
+        "tags" : [ ]
+      } ],
+      "returns" : {
+        "type" : "reference",
+        "reference" : {
+          "name" : "Event",
+          "package" : "com.tot.eventledger"
+        }
+      },
+      "errors" : [ {
+        "error" : {
+          "name" : "IdempotencyConflict",
+          "namespace" : "EventLedger",
+          "package" : "com.tot.eventledger"
+        }
+      } ],
+      "docs" : "Appends an event and assigns the next position in the stream. The Idempotency-Key is scoped to the stream.",
+      "markers" : [ ],
+      "tags" : [ ]
+    }, {
+      "endpointName" : "getEvent",
+      "httpMethod" : "GET",
+      "httpPath" : "/api/events/{eventId}",
+      "args" : [ {
+        "argName" : "eventId",
+        "type" : {
+          "type" : "reference",
+          "reference" : {
+            "name" : "EventId",
+            "package" : "com.tot.eventledger"
+          }
+        },
+        "paramType" : {
+          "type" : "path",
+          "path" : { }
+        },
+        "markers" : [ ],
+        "tags" : [ ]
+      } ],
+      "returns" : {
+        "type" : "reference",
+        "reference" : {
+          "name" : "Event",
+          "package" : "com.tot.eventledger"
+        }
+      },
+      "errors" : [ {
+        "error" : {
+          "name" : "EventNotFound",
+          "namespace" : "EventLedger",
+          "package" : "com.tot.eventledger"
+        }
+      } ],
+      "docs" : "Retrieves an event by its unique identifier.",
+      "markers" : [ ],
+      "tags" : [ ]
+    }, {
+      "endpointName" : "listEvents",
+      "httpMethod" : "GET",
+      "httpPath" : "/api/streams/{streamId}/events",
+      "args" : [ {
+        "argName" : "streamId",
+        "type" : {
+          "type" : "reference",
+          "reference" : {
+            "name" : "StreamId",
+            "package" : "com.tot.eventledger"
+          }
+        },
+        "paramType" : {
+          "type" : "path",
+          "path" : { }
+        },
+        "markers" : [ ],
+        "tags" : [ ]
+      }, {
+        "argName" : "pageSize",
+        "type" : {
+          "type" : "primitive",
+          "primitive" : "INTEGER"
+        },
+        "paramType" : {
+          "type" : "query",
+          "query" : {
+            "paramId" : "pageSize"
+          }
+        },
+        "markers" : [ ],
+        "tags" : [ ]
+      }, {
+        "argName" : "pageToken",
+        "type" : {
+          "type" : "optional",
+          "optional" : {
+            "itemType" : {
+              "type" : "primitive",
+              "primitive" : "STRING"
+            }
+          }
+        },
+        "paramType" : {
+          "type" : "query",
+          "query" : {
+            "paramId" : "pageToken"
+          }
+        },
+        "markers" : [ ],
+        "tags" : [ ]
+      } ],
+      "returns" : {
+        "type" : "reference",
+        "reference" : {
+          "name" : "EventPage",
+          "package" : "com.tot.eventledger"
+        }
+      },
+      "errors" : [ {
+        "error" : {
+          "name" : "InvalidPageToken",
+          "namespace" : "EventLedger",
+          "package" : "com.tot.eventledger"
+        }
+      } ],
+      "docs" : "Lists events in ascending position order. Use the returned nextPageToken to retrieve the next page.",
+      "markers" : [ ],
+      "tags" : [ ]
+    }, {
+      "endpointName" : "getStreamPosition",
+      "httpMethod" : "GET",
+      "httpPath" : "/api/streams/{streamId}/position",
+      "args" : [ {
+        "argName" : "streamId",
+        "type" : {
+          "type" : "reference",
+          "reference" : {
+            "name" : "StreamId",
+            "package" : "com.tot.eventledger"
+          }
+        },
+        "paramType" : {
+          "type" : "path",
+          "path" : { }
+        },
+        "markers" : [ ],
+        "tags" : [ ]
+      } ],
+      "returns" : {
+        "type" : "reference",
+        "reference" : {
+          "name" : "StreamPosition",
+          "package" : "com.tot.eventledger"
+        }
+      },
+      "errors" : [ ],
+      "docs" : "Returns the latest position in a stream, or zero when it has no events.",
+      "markers" : [ ],
+      "tags" : [ ]
+    } ]
+  } ],
+  "extensions" : { }
+}
